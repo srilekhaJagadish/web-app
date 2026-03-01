@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  flask_app:
+    build: .
+    ports:
+      - "80:5000"
+    environment:
+      - DB_HOST=terraform-20260301175906551800000002.c0pig4euyffd.us-east-1.rds.amazonaws.com
+      - DB_NAME=appdb
+      - DB_USER=adminuser
+      - DB_PASS=password123
+    volumes:
+      # Map EC2 EFS mount to Container folder
+      - /mnt/efs/uploads:/mnt/efs/uploads
+    restart: always
